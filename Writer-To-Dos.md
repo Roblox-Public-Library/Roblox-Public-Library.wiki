@@ -1,11 +1,11 @@
 Add [your name] at the beginning of a todo if you're working on it.
 
-# Features not yet designed (feel free to do so; you can move them into their own section and expand on them)
+Feel free to design any of the "features to be designed" and expand them into their own section with their own tasks.
+
+# Features to be designed
 - [ ] must be able to save/load from any ModuleScript in the Explorer
   - if the ModuleScript does not have the correct format, it should refuse to load it
   - it should warn before attempting to overwrite a script that it didn't load from
-
-# Bonus features to be designed
 - [ ] Allow anyone to paste into a fresh Script that the plugin opens for you. Once you change its source, the Script is deleted and the contents are saved onto a virtual clipboard that you can then paste into your story anywhere you like. You can customize it somehow so that the writer can interpret the clipboard as raw text or as Markdown format.
 - [ ] Allow exporting the story into a Script in raw text and/or Markdown formats.
 
