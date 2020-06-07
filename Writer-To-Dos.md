@@ -3,16 +3,24 @@ Add [your name] at the beginning of a todo if you're working on it.
 Feel free to design any of the "features to be designed" and expand them into their own section with their own tasks.
 
 # Features to be designed
+
 - [ ] must be able to save/load from any ModuleScript in the Explorer
   - if the ModuleScript does not have the correct format, it should refuse to load it
   - it should warn before attempting to overwrite a script that it didn't load from
 - [ ] Allow anyone to paste into a fresh Script that the plugin opens for you. Once you change its source, the Script is deleted and the contents are saved onto a virtual clipboard that you can then paste into your story anywhere you like. You can customize it somehow so that the writer can interpret the clipboard as raw text or as Markdown format.
 - [ ] Allow exporting the story into a Script in raw text and/or Markdown formats.
 
+# Writer
 
-# Parsing / BookFormat
+The common code between the plugin and reader.
 
-Note: each of these TODOs must be a different function
+- [ ] [chess123mate starting on tests] TextCursor
+- [ ] FileContent
+- [ ] File
+
+## Parsing
+
+Note: each of the following must be a different function
 
 Given a book's table (from a ModuleScript)...
 
@@ -26,23 +34,34 @@ Given a book's table (from a ModuleScript)...
 
 - [ ] Get past a page break or chapter signifier (return the index after they end)
 - [ ] Parse the text at a given starting index up until the next page break.
-		Parsing should return a list of elements.
-		These elements must have a common interface that can be used by both the reader and writer scripts.
+  - Parsing should return a list of elements.
+  - These elements must have a common interface that can be used by both the reader and writer scripts.
 
-# Writer Assets
+
+# Writer Plugin Assets
+
 - [ ] Left & Right align (we already have middle)
 - [ ] Header button
 - [ ] Cut/Copy/Paste (these will use a custom clipboard since we can't access the user's system clipboard)
 - [ ] New Chapter button (might just be text rather than a graphic)
 - [ ] New book/Load/Save As buttons
 
-# Writer
+# Writer Plugin
+
+- [ ] See if we can automatically maximize a plugin widget instead of opening in Roblox's viewport. We can then decorate the sides with various toolbars and navigation.
+  - If we don't use a widget, we'll have to do the following...
+  - [ ] When the plugin is closed, set the camera back to where it was when plugin was opened (since wasd controls not disabled)
+  - [ ] or look into using ContextActionService and see if we can prevent the camera from being moved without preventing input to the plugin
+  - [ ] Deselect the selection when the plugin is opened and maybe restore it when closed
+
+## Features
+
 - [ ] new book: creates a ModuleScript with the required content for an empty book; should put the ModuleScript as a child of whatever was selected, if anything; user should be told that ModuleScript can be moved around
 - [ ] load book: use what is selected; prompt if nothing selected or what is selected is not a valid book
 - [ ] save book as: select what to save the book as (confirm if user tries to overwrite an existing ModuleScript); default can be what it was opened from (if anything)
-- [ ] get text boxes working so if the user types...
-			words {ctrl b}text{ctrl b} and so on
-		... then "text" will be bolded
+- [ ] get text boxes working so if the user types...<br>
+  words {ctrl b}text{ctrl b} and so on<br>
+	... then "text" will be bolded
 - [ ] bold/italics
 - [ ] cut/copy/paste (custom clipboard)
 - [ ] support importing/exporting from other sources
@@ -57,7 +76,14 @@ Given a book's table (from a ModuleScript)...
 - [ ] If not automatically saving changes, "new book" or "load book", if unsaved changes to a currently open book, should ask what to do with them first
 - [ ] "save book as" option (with menu and confirm overwrite)
 
+# Reader
+
+- [ ] UI must be designed
+
 # Stress Tests
+
+These tests can be run for every piece of the writer, when enough features have been implemented. ex, we can test that large books can be stored in memory by the Writer code, displayed in the Reader code, and edited in the Plugin code.
+
 - [ ] Test books with 100k+ characters without page breaks (even all in one sentence)
   - If this is a problem, introduce mandatory breaking
   - ex, maybe after 5k characters (or whatever we decide), a page break is added at the start of the next paragraph (or the start of the next sentence if no paragraphs, and if no sentences are coming up, just cut it off at any word or (as a last resort) anywhere)
