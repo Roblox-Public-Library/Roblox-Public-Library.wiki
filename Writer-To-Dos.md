@@ -48,11 +48,17 @@ Given a book's table (from a ModuleScript)...
 
 # Writer Plugin
 
-- [ ] See if we can automatically maximize a plugin widget instead of opening in Roblox's viewport. We can then decorate the sides with various toolbars and navigation.
-  - If we don't use a widget, we'll have to do the following...
-  - [ ] When the plugin is closed, set the camera back to where it was when plugin was opened (since wasd controls not disabled)
-  - [ ] or look into using ContextActionService and see if we can prevent the camera from being moved without preventing input to the plugin
-  - [ ] Deselect the selection when the plugin is opened and maybe restore it when closed
+- [x] See if we can automatically maximize a plugin widget instead of opening in Roblox's viewport. We can then decorate the sides with various toolbars and navigation.
+  - Result: we can make a floating widget (the user can expand it manually), but we can't receive input events through UserInputService, meaning we can't know when they press navigation keys or shortcuts.
+- [x] See if we can mimic keyboard input through UserInputService to create a fake TextBox
+  - Result: With a lot of work we could mimic a standard US keyboard (ignoring alt keys, like how alt+1 produces ☺), but we can't support other languages. ex, by switching to a French Canadian layout, pressing `/` produces `é`, but through the UserInputService we can choose between KeyCode.Slash or (with `GetStringForKeyCode`) `É` - there's no general way to determine which symbol is supposed to be entered.
+- [ ] Must be able to type text and commands into textboxes
+  - [ ] Support selecting text across multiple text boxes
+  - [ ] Overriding the ctrl+c/v commands, at least partially (if someone copies something in the plugin and then pastes it, there's what's on our custom clipboard (if anything) vs what's on the user's system clipboard (which is pasted in whether we want it or not)
+  - [ ] Intercept commands like ctrl+b (some commands may enter undesirable text that must be deleted)
+- [ ] When the plugin is closed, set the camera back to where it was when plugin was opened (since wasd controls are not disabled)
+- [ ] or look into using ContextActionService and see if we can prevent the camera from being moved without preventing input to the plugin
+- [ ] Deselect the selection when the plugin is opened and maybe restore it when closed
 
 ## Features
 
